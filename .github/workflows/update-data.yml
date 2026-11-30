@@ -1,0 +1,32 @@
+name: Actualizar votaciones
+
+on:
+  schedule:
+    - cron: '0 9 * * 1' # lunes 09:00 UTC (06:00 en Argentina)
+  workflow_dispatch: # para correrlo a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # build-data.ts solo usa la librería estándar de Node: no hace falta npm install.
+      - run: node scripts/build-data.ts
+      - run: node scripts/stats.test.ts
+      - name: Commit y push si cambiaron los datos
+        run: |
+          git add public/diputados.json public/senado.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore: actualizar votaciones ($(date -u +%F))"
+          git push
