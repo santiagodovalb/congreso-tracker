@@ -106,7 +106,6 @@ export default function App() {
       <header>
         <div className="topbar">
           <a className="byline" href={PORTFOLIO} target="_blank" rel="noopener">
-            <img src="/avatar.png" alt="" width={40} height={40} />
             <span>
               <span className="by-label">Un proyecto de</span>
               <span className="by-name">
