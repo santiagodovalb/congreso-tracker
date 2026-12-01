@@ -178,6 +178,12 @@ button {
   margin: 0 0 24px;
 }
 
+.updated {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.85rem;
+}
+
 .state {
   text-align: center;
   padding: 80px 16px;

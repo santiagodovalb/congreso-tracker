@@ -136,6 +136,9 @@ export default function App() {
         <p className="lead">
           {data.votes.length} votaciones nominales {t.of} desde {fmtDate(data.since)}. Cómo vota cada bloque y quién vota
           en disidencia con su bloque.
+          <span className="updated">
+            Los datos se actualizan todos los lunes. Última actualización: {fmtDate(data.updated)}.
+          </span>
         </p>
         <div className="tabs" role="tablist">
           <button role="tab" aria-selected={tab === 'votes'} onClick={() => setTab('votes')}>
@@ -157,8 +160,7 @@ export default function App() {
         </p>
         <p>{t.blocNote}</p>
         <p>
-          Datos: <a href="https://argentinadatos.com">ArgentinaDatos</a>, a partir de {t.source}. Actualizado el{' '}
-          {fmtDate(data.updated)}.
+          Datos: <a href="https://argentinadatos.com">ArgentinaDatos</a>, a partir de {t.source}.
         </p>
       </footer>
     </main>
