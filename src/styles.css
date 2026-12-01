@@ -37,6 +37,37 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Switching chamber: the page slides up into the new one; the top bar and switch stay put. */
+.topbar {
+  view-transition-name: topbar;
+}
+
+.switch {
+  view-transition-name: switch;
+}
+
+::view-transition-old(root) {
+  animation: chamber-out 0.18s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: chamber-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes chamber-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes chamber-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
 main {
   max-width: 860px;
   margin: 0 auto;

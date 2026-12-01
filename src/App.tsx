@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { Chamber as ChamberId, Counts, Data, Vote } from '../scripts/stats.ts';
 import { blocColor } from './blocs';
 import Chamber from './Chamber';
@@ -82,7 +83,28 @@ export default function App() {
     let current = true;
     fetch(`/${chamber}.json`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d: Data) => current && setData(d), () => current && setError(true));
+      .then(
+        (d: Data) => {
+          if (!current) return;
+          // Cross-fade the page into the other chamber; browsers without view transitions just swap.
+          let done = false;
+          const swap = () => {
+            if (done) return;
+            done = true;
+            flushSync(() => setData(d));
+          };
+          if (!document.startViewTransition || reducedMotion()) return swap();
+          const vt = document.startViewTransition(swap);
+          vt.ready.catch(() => {}); // rejects when skipped; the swap still happens
+          // The callback waits for a rendered frame, which never comes in hidden tabs or some previews: don't hang on "Cargando…".
+          setTimeout(() => {
+            if (done) return;
+            vt.skipTransition();
+            swap();
+          }, 300);
+        },
+        () => current && setError(true),
+      );
     return () => {
       current = false;
     };
