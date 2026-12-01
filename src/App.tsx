@@ -137,7 +137,7 @@ export default function App() {
           {data.votes.length} votaciones nominales {t.of} desde {fmtDate(data.since)}. Cómo vota cada bloque y quién vota
           en disidencia con su bloque.
           <span className="updated">
-            Los datos se actualizan todos los lunes. Última actualización: {fmtDate(data.updated)}.
+            Se actualiza todos los lunes · <strong>última: {fmtDate(data.updated)}</strong>
           </span>
         </p>
         <div className="tabs" role="tablist">
